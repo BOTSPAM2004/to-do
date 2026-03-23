@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="card">
+      <div class="card__header">
+        <div class="header-main">
+          <h1>To-Do List</h1>
+        </div>
+
+        <div class="profile-panel" aria-label="Authentication">
+          <button type="button" id="googleLoginButton" class="auth-button">
+            Continue with Google
+          </button>
+
+          <div id="userProfile" class="user-profile" hidden>
+            <img
+              id="userAvatar"
+              class="user-avatar"
+              alt="User profile"
+              src=""
+            />
+
+            <div class="user-copy">
+              <p id="userName" class="user-name">Google User</p>
+            </div>
+
+            <button type="button" id="logoutButton" class="auth-button auth-button--muted">
+              Log Out
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <form class="task-form" id="taskForm">
+        <label class="sr-only" for="taskInput">Task title</label>
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="What do you need to get done?"
+          maxlength="100"
+          autocomplete="off"
+        />
+        <button type="submit" id="addTaskButton">Add Task</button>
+      </form>
+
+      <div class="meta-row">
+        <p id="taskCount">0 tasks</p>
+        <p id="statusMessage" class="status-message" aria-live="polite"></p>
+      </div>
+
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
